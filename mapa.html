@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El área de estudio, en el mapa · El centro, hora por hora</title>
+<meta name="description" content="Mapa del área central de Santa Fe que estudia el Informe 2026 de Data Encuentro: zona de estacionamiento medido y zona puerto.">
+<meta name="theme-color" content="#f3f5fc">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='1.5' y='1.5' width='21' height='21' fill='%23f3f5fc' stroke='%231b2468' stroke-width='1.5'/%3E%3Cpath d='M6 18L18 6M6 12l6-6M12 18l6-6' stroke='%23c2183f' stroke-width='1.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;600&family=Chivo+Mono:wght@400;500&family=Saira+Condensed:wght@500;600;700&display=swap">
+<style>
+:root{
+  --paper:#f3f5fc; --sheet:#fbfcff; --ink:#1b2468; --ink2:#454e8c; --rule:#aeb6dc; --rule-soft:#d9ddf0;
+  --carmin:#c2183f; --wash:#ffe78a; --t0:#e9ecf8;
+  --hatch:repeating-linear-gradient(45deg,var(--ink) 0 1px,transparent 1px 5px);
+  --display:"Saira Condensed","Arial Narrow",sans-serif;
+  --body:"Chivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Chivo Mono",ui-monospace,Consolas,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+html{scrollbar-color:var(--ink) var(--paper)}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);font-size:16px;line-height:1.5;padding:clamp(8px,1.2vw,16px)}
+::selection{background:var(--carmin);color:#fff}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{color:var(--carmin)}
+:focus-visible{outline:2px solid var(--carmin);outline-offset:3px}
+h1,h2,p,dl,dd{margin:0}
+[hidden]{display:none!important}
+
+.sheet{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);background:var(--sheet);border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:3px}
+
+.caratula{display:grid;grid-template-columns:auto 1.5fr 1.4fr 1.4fr .9fr;border-bottom:1px solid var(--ink)}
+.caratula div{padding:7px 14px 8px;border-left:1px solid var(--ink);min-width:0}
+.caratula div:first-child{border-left:0}
+.caratula dt{font-family:var(--display);font-weight:500;font-size:.76rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ink2)}
+.caratula dd{font-family:var(--display);font-weight:600;font-size:1.04rem;line-height:1.2}
+.caratula .estado dd{display:inline-block;background:var(--wash);padding:0 6px;margin-left:-6px}
+.caratula .lam{background:var(--ink);color:var(--sheet);display:flex;flex-direction:column;justify-content:center}
+.caratula .lam dt{color:#c9cff0}
+.caratula .lam a{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.caratula .lam a:hover{color:inherit;text-decoration-thickness:2px}
+.arrow{width:16px;height:10px;flex:none}
+
+.plano{display:grid;grid-template-columns:minmax(300px,372px) minmax(0,1fr);min-height:0}
+aside{border-right:1px solid var(--ink);overflow:auto;min-height:0;scrollbar-width:thin}
+.bloque{padding:18px 18px 20px;border-top:1px solid var(--ink)}
+.bloque:first-child{border-top:0;padding-top:22px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(2.2rem,3.4vw,2.9rem);line-height:.92;text-transform:uppercase;letter-spacing:-.005em;text-wrap:balance}
+h1+p{margin-top:12px}
+h2{font-family:var(--display);font-weight:700;font-size:1.3rem;line-height:1.1;margin-bottom:10px}
+
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:1px solid var(--ink);border-radius:0;padding:0}
+.seg{display:inline-flex;margin-top:16px}
+.seg button,.btn{font-family:var(--display);font-weight:600;font-size:1.02rem;padding:6px 16px 7px;min-height:38px;transition:background-color .18s var(--ease),color .18s var(--ease)}
+.seg button+button{border-left:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--sheet)}
+.seg button:hover:not([aria-pressed="true"]),.btn:hover{background:var(--t0)}
+
+.aviso{border:1px solid var(--ink);background:var(--wash);padding:10px 12px;font-size:.9rem;line-height:1.45;margin-top:16px}
+
+.cifras{display:grid;grid-template-columns:auto 1fr;column-gap:14px}
+.cifras div{display:contents}
+.cifras dt,.cifras dd{padding:7px 0;border-top:1px solid var(--rule-soft)}
+.cifras div:first-child dt,.cifras div:first-child dd{border-top:0;padding-top:0}
+.cifras dt{font-family:var(--display);font-weight:700;font-size:1.6rem;line-height:1.05;text-align:right;font-variant-numeric:tabular-nums}
+.cifras dd{font-size:.92rem;align-self:center;line-height:1.3}
+
+.ref{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;font-size:.92rem;line-height:1.3}
+.ref li{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:center}
+.sw{width:26px;height:16px;justify-self:center}
+.sw.seom{border:2px solid var(--carmin);background:rgba(194,24,63,.12)}
+.sw.puerto{border:1.5px dashed var(--ink);background:var(--hatch)}
+.sw.radio{width:16px;border:1.5px dashed var(--carmin);border-radius:50%}
+.dot{width:10px;height:10px;border-radius:50%;justify-self:center;background:var(--ink)}
+.n{width:22px;height:22px;border-radius:50%;justify-self:center;border:1.5px solid var(--ink);background:var(--sheet);color:var(--ink);display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:.9rem;line-height:1;font-variant-numeric:tabular-nums}
+.hitos{list-style:none;margin:0;padding:0;columns:1}
+.hitos button{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid var(--rule-soft);padding:6px 0;font-size:.92rem;line-height:1.25}
+.hitos li:first-child button{border-top:0}
+.hitos button:hover{background:var(--t0)}
+.hitos small{display:block;color:var(--ink2);font-size:.82rem}
+.hito-ic{background:none;border:0}
+.hito-ic .n{box-shadow:0 0 0 1.5px var(--sheet)}
+.ref .sep{border-top:1px solid var(--rule-soft);height:0;grid-template-columns:1fr;margin:3px 0}
+
+.drop{border:1px dashed var(--ink);padding:12px;font-size:.9rem;line-height:1.45;transition:background-color .18s var(--ease)}
+.drop.over{background:var(--wash);border-style:solid}
+.drop code{font-family:var(--mono);font-size:.84em;background:var(--t0);padding:0 4px}
+.drop .btn{margin-top:10px;display:inline-flex;align-items:center}
+#status{font-size:.88rem;min-height:1.4em;margin-top:8px}
+#status.err{color:var(--carmin)}
+.pie{font-size:.88rem;color:var(--ink2)}
+
+#map{height:100%;min-height:320px;background:var(--t0);--zona:#1b2468;--radio:#c2183f}
+#map.sat{--zona:#ffffff;--radio:#ffffff}
+#map:not(.sat) .leaflet-tile-pane{filter:grayscale(1) contrast(1.4) brightness(.93) sepia(.45) hue-rotate(195deg) saturate(1.6)}
+.z-seom{stroke:var(--carmin);fill:var(--carmin);fill-opacity:.09;stroke-width:3}
+.z-puerto{stroke:var(--zona);fill:url(#rayado);fill-opacity:.9;stroke-width:1.5;stroke-dasharray:6 5}
+.z-guia{stroke:var(--zona);stroke-width:1.25;fill:none}
+.z-pto{stroke:none;fill:var(--zona);fill-opacity:1}
+.z-radio{stroke:var(--radio);fill:var(--radio);fill-opacity:.1;stroke-width:1.5;stroke-dasharray:4 4}
+#rayado line{stroke:var(--zona)}
+.leaflet-container{font-family:var(--body);font-size:14px;color:var(--ink)}
+.leaflet-bar,.leaflet-bar a{border-radius:0!important}
+.leaflet-bar{border:1px solid var(--ink)!important;box-shadow:none!important}
+.leaflet-bar a{color:var(--ink);background:var(--sheet);border-bottom-color:var(--ink)}
+.leaflet-bar a:hover{background:var(--t0);color:var(--ink)}
+.leaflet-popup-content-wrapper{border-radius:0;border:1px solid var(--ink);box-shadow:none;background:var(--sheet);color:var(--ink)}
+.leaflet-popup-tip{background:var(--sheet);border:1px solid var(--ink);box-shadow:none}
+.leaflet-popup-content{margin:10px 14px 11px}
+.leaflet-container a.leaflet-popup-close-button{color:var(--ink)}
+.pop b{font-family:var(--display);font-weight:700;font-size:1.2rem;line-height:1.1;display:block}
+.pop span{display:block;color:var(--ink2);font-size:.86rem}
+.lbl{background:var(--ink);color:var(--sheet);border:0;border-radius:0;padding:1px 7px 2px;font-family:var(--display);font-size:14px;font-weight:600;box-shadow:none}
+.lbl::before{display:none}
+.lbl.cota{background:var(--carmin);font-family:var(--mono);font-size:11px;font-weight:500;padding:1px 5px}
+.leaflet-control-scale-line{border-color:var(--ink);border-width:1.5px;background:rgba(251,252,255,.85);color:var(--ink);font-family:var(--mono);font-size:10px;text-shadow:none}
+.leaflet-control-attribution{font-family:var(--mono);font-size:10px;background:rgba(251,252,255,.85)!important;color:var(--ink2)}
+.leaflet-control-attribution a{color:var(--ink)}
+
+@media (max-width:1040px){
+  .caratula{grid-template-columns:auto 1fr auto}
+  .caratula .fte,.caratula .area{display:none}
+}
+@media (max-width:760px){
+  html,body{height:auto}
+  .sheet{height:auto;display:block}
+  .plano{display:flex;flex-direction:column}
+  #map{height:62vh;order:1;border-bottom:1px solid var(--ink)}
+  aside{order:2;border-right:0;overflow:visible}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <dl class="caratula">
+    <div class="lam"><dt>Lámina 2 de 2</dt><dd><a href="index.html"><svg class="arrow" viewBox="0 0 16 10" aria-hidden="true"><path d="M16 5H2M6 1L2 5l4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg> Hora por hora</a></dd></div>
+    <div><dt>Obra</dt><dd>El centro, en el mapa</dd></div>
+    <div class="area"><dt>Área</dt><dd>Santa Fe · área central</dd></div>
+    <div class="fte"><dt>Fuente</dt><dd>Informe 2026, Data Encuentro</dd></div>
+    <div class="estado"><dt>Estado</dt><dd>Prototipo · mapa base</dd></div>
+  </dl>
+
+  <div class="plano">
+    <aside>
+      <div class="bloque">
+        <h1>El área de estudio</h1>
+        <p>El Informe 2026 de Data Encuentro estudia la zona de estacionamiento medido (SEOM) y los diques 1 y 2 del puerto.</p>
+        <div class="seg" role="group" aria-label="Fondo del mapa">
+          <button id="b-plano" type="button" aria-pressed="true">Plano</button>
+          <button id="b-sat" type="button" aria-pressed="false">Satélite</button>
+        </div>
+        <p class="aviso"><strong>Mapa base.</strong> Los puntos son hitos de referencia de OpenStreetMap, no los 216 atractores ni las 83 cocheras del informe. El borde del SEOM sigue las calles límite que nombra el informe; el de la zona puerto es aproximado.</p>
+      </div>
+
+      <div class="bloque">
+        <h2>Lo que hay dentro del área</h2>
+        <dl class="cifras">
+          <div><dt>4.980</dt><dd>dársenas en la calle (SEOM)</dd></div>
+          <div><dt>3.464</dt><dd>módulos en 83 cocheras</dd></div>
+          <div><dt>10.419</dt><dd>módulos en 964 edificios</dd></div>
+          <div><dt>216</dt><dd>atractores de viaje</dd></div>
+        </dl>
+      </div>
+
+      <div class="bloque">
+        <h2>Referencias</h2>
+        <ul class="ref" id="ref">
+          <li><span class="sw seom"></span>Área SEOM (micro y macrocentro)</li>
+          <li><span class="sw puerto"></span>Zona puerto, diques 1 y 2 (aproximada)</li>
+          <li><span class="sw radio"></span>Radio de 200 m: tocá un hito para verlo</li>
+          <li><span class="n">1</span>Hito de referencia (lista al final)</li>
+          <li id="ref-carg" hidden><span class="dot"></span>Punto cargado desde tu archivo</li>
+        </ul>
+      </div>
+
+      <div class="bloque">
+        <h2>Cargar los puntos del informe</h2>
+        <div class="drop" id="drop">
+          Arrastrá acá un archivo <strong>.geojson</strong> o un <strong>.csv</strong> con columnas <code>lat</code>, <code>lon</code> y <code>nombre</code> (opcional: <code>tipo</code>). Se dibuja en el mapa sin salir de tu computadora.
+          <div><button class="btn" id="pick" type="button">Elegir archivo</button><input id="file" type="file" accept=".geojson,.json,.csv" multiple hidden></div>
+        </div>
+        <p id="status" role="status"></p>
+      </div>
+
+      <div class="bloque">
+        <h2>Hitos de referencia</h2>
+        <ol class="hitos" id="hitos"></ol>
+      </div>
+
+      <div class="bloque pie">
+        <p>El radio de 200 m es el área de influencia que usa el informe para cada atractor. Prototipo de divulgación no oficial. Volver a <a href="index.html">El centro, hora por hora</a>.</p>
+      </div>
+    </aside>
+    <div id="map" role="application" aria-label="Mapa del área central de Santa Fe"></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const map=L.map('map',{zoomControl:true}).setView([-31.6475,-60.7075],15);
+const sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Imágenes © Esri, Maxar, Earthstar Geographics'});
+const satLabels=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,opacity:.8});
+const calles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© colaboradores de OpenStreetMap'}).addTo(map);
+const satGroup=L.layerGroup([sat,satLabels]);
+function setBase(s){ if(s){map.removeLayer(calles);satGroup.addTo(map);}else{map.removeLayer(satGroup);calles.addTo(map);}
+  $('map').classList.toggle('sat',s);
+  $('b-sat').setAttribute('aria-pressed',s);$('b-plano').setAttribute('aria-pressed',!s); }
+$('b-sat').onclick=()=>setBase(true); $('b-plano').onclick=()=>setBase(false);
+L.control.scale({imperial:false}).addTo(map);
+
+// Área SEOM: Cándido Pujato y Castellanos (N), Av. Alem y 27 de Febrero (E), Entre Ríos (S), Av. Freyre (O).
+// Vértices tomados de la geometría de esas calles en OpenStreetMap.
+const SEOM=[[-31.6316,-60.7144],[-31.63405,-60.70365],[-31.63509,-60.70065],[-31.63602,-60.69624],[-31.63728,-60.6904],[-31.63857,-60.68438],[-31.6390,-60.6830],
+ [-31.64071,-60.68408],[-31.64258,-60.68638],[-31.64433,-60.68869],[-31.64496,-60.69234],[-31.64541,-60.69502],[-31.64636,-60.69905],[-31.64689,-60.70175],
+ [-31.64873,-60.70419],[-31.65079,-60.70507],[-31.65145,-60.70544],[-31.6605,-60.7090],
+ [-31.66018,-60.71091],[-31.65955,-60.71458],[-31.65852,-60.71977],[-31.65801,-60.7223],
+ [-31.65612,-60.72176],[-31.65338,-60.72087],[-31.65084,-60.72014],[-31.64859,-60.71923],[-31.64711,-60.71879],[-31.64456,-60.71806],[-31.6431,-60.71791],[-31.63933,-60.71682],[-31.6358,-60.71578],[-31.63369,-60.71517]];
+const seom=L.polygon(SEOM,{className:'z-seom'}).addTo(map)
+  .bindTooltip('Área SEOM',{sticky:true,className:'lbl'});
+const PUERTO=[[-31.64689,-60.70175],[-31.64636,-60.69905],[-31.6456,-60.6955],[-31.6466,-60.6938],[-31.6492,-60.6968],[-31.6535,-60.6996],[-31.6542,-60.7032],[-31.65145,-60.70544],[-31.65079,-60.70507],[-31.64873,-60.70419]];
+L.polygon(PUERTO,{className:'z-puerto'}).addTo(map)
+  .bindTooltip('Zona puerto (aproximada)',{sticky:true,className:'lbl'});
+// Rayado = aproximado. El patrón vive en el SVG de Leaflet.
+(function(){
+  const svg=map.getPanes().overlayPane.querySelector('svg'); if(!svg) return;
+  const ns='http://www.w3.org/2000/svg', defs=document.createElementNS(ns,'defs');
+  defs.innerHTML='<pattern id="rayado" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke-width="1.5"/></pattern>';
+  svg.insertBefore(defs,svg.firstChild);
+})();
+
+const HITOS=[
+ ['Casa de Gobierno','Dependencias públicas',-31.65815,-60.71072],
+ ['Legislatura de la Provincia','Dependencias públicas',-31.6568,-60.71572],
+ ['Municipalidad de Santa Fe','Dependencias públicas',-31.64976,-60.71227],
+ ['Hospital J. M. Cullen','Salud',-31.64883,-60.71801],
+ ['Plaza 25 de Mayo','Espacios públicos',-31.65737,-60.71051],
+ ['Plaza San Martín','Espacios públicos',-31.64661,-60.70997],
+ ['Plaza del Soldado Argentino','Espacios públicos',-31.64928,-60.70921],
+ ['Plaza España','Espacios públicos',-31.6423,-60.70244],
+ ['Peatonal San Martín','Espacios públicos',-31.6491,-60.70735],
+ ['Teatro Municipal','Deporte y esparcimiento',-31.65236,-60.70787],
+ ['Casino Santa Fe','Deporte y esparcimiento',-31.64928,-60.7008],
+ ['Shopping La Ribera','Shoppings',-31.65021,-60.70151],
+ ['Puerto Plaza','Shoppings',-31.64678,-60.69717],
+ ['Terminal de Ómnibus','Transporte y comercio',-31.64325,-60.7003],
+ ['Mercado Norte','Transporte y comercio',-31.63608,-60.71093]
+];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let radio=null, cota=null;
+function verRadio(lat,lon){
+  if(radio){ map.removeLayer(radio); map.removeLayer(cota); }
+  radio=L.circle([lat,lon],{radius:200,className:'z-radio',interactive:false}).addTo(map);
+  cota=L.tooltip({permanent:true,direction:'right',className:'lbl cota',offset:[4,0]}).setLatLng([lat,radio.getBounds().getEast()]).setContent('r 200 m').addTo(map);
+}
+const ficha=(nombre,tipo,nota)=>`<div class="pop"><b>${esc(nombre)}</b><span>${esc(tipo||'Sin tipo')}</span><span>${nota}</span></div>`;
+// Hitos: referencias numeradas en tinta, como en un plano.
+const hitos=L.layerGroup().addTo(map), guias=L.layerGroup().addTo(map), marcas=[];
+HITOS.forEach((h,i)=>{
+  const mk=L.marker([h[2],h[3]],{icon:L.divIcon({className:'hito-ic',html:`<span class="n">${i+1}</span>`,iconSize:[22,22],iconAnchor:[11,11],popupAnchor:[0,-10]}),title:h[0],alt:`Hito ${i+1}: ${h[0]}`}).addTo(hitos);
+  mk.bindPopup(ficha(h[0],h[1],'Hito de referencia · OpenStreetMap'));
+  mk.on('click',()=>verRadio(h[2],h[3]));
+  marcas.push({mk,pos:L.latLng(h[2],h[3])});
+  const li=document.createElement('li');
+  li.innerHTML=`<button type="button"><span class="n">${i+1}</span><span>${esc(h[0])}<small>${esc(h[1])}</small></span></button>`;
+  li.firstChild.onclick=()=>{ map.panTo([h[2],h[3]]); mk.openPopup(); verRadio(h[2],h[3]); };
+  $('hitos').appendChild(li);
+});
+// Puntos cargados: marca de tinta sin número.
+function punto(nombre,tipo,lat,lon,grupo,nota){
+  const m=L.circleMarker([lat,lon],{radius:5,color:'#fbfcff',weight:1.5,fillColor:'#1b2468',fillOpacity:1}).addTo(grupo);
+  m.bindPopup(ficha(nombre,tipo,nota));
+  m.on('click',()=>verRadio(lat,lon));
+  $('ref-carg').hidden=false;
+  return m;
+}
+map.fitBounds(seom.getBounds().pad(.04));
+// Los números que se pisan se separan y quedan unidos a su punto por una línea de referencia.
+function separar(){
+  guias.clearLayers(); const puestos=[], D=26;
+  marcas.forEach(o=>{
+    const real=map.latLngToLayerPoint(o.pos); let p=real.clone();
+    for(let k=0;k<40;k++){
+      const c=puestos.find(q=>q.distanceTo(p)<D); if(!c) break;
+      let v=p.subtract(c); if(!v.x&&!v.y) v=L.point(1,-1);
+      const len=Math.hypot(v.x,v.y); p=c.add(v.multiplyBy((D+1)/len));
+    }
+    puestos.push(p);
+    o.mk.setLatLng(map.layerPointToLatLng(p));
+    if(p.distanceTo(real)>2){
+      L.polyline([o.pos,map.layerPointToLatLng(p)],{className:'z-guia',interactive:false}).addTo(guias);
+      L.circleMarker(o.pos,{radius:2.5,className:'z-pto',interactive:false}).addTo(guias);
+    }
+  });
+}
+map.on('zoomend',separar); separar();
+
+// Carga local de la base del informe (GeoJSON de puntos o CSV con lat/lon)
+const cargados=L.layerGroup().addTo(map), drop=$('drop'), status=$('status');
+function decir(t,err){ status.textContent=t; status.classList.toggle('err',!!err); }
+function agregar(filas,origen){
+  let n=0; filas.forEach(f=>{ if(isFinite(f.lat)&&isFinite(f.lon)){ punto(f.nombre||'Sin nombre',f.tipo||'Otro',f.lat,f.lon,cargados,'Cargado desde '+esc(origen)); n++; } });
+  if(n) decir(`Se dibujaron ${n} puntos de ${origen}.`);
+  else decir(`No hay puntos válidos en ${origen}. Revisá que tenga columnas lat y lon con números.`,true);
+}
+function leer(file){
+  if(!/\.(geojson|json|csv)$/i.test(file.name)){ decir(`${file.name} no es .geojson ni .csv. Exportá los puntos en uno de esos formatos.`,true); return; }
+  const r=new FileReader();
+  r.onload=()=>{ try{
+    const txt=r.result;
+    if(/\.(geo)?json$/i.test(file.name)){
+      const g=JSON.parse(txt), fs=g.features||[];
+      agregar(fs.filter(f=>f.geometry&&f.geometry.type==='Point').map(f=>{const p=f.properties||{};return {lat:+f.geometry.coordinates[1],lon:+f.geometry.coordinates[0],nombre:p.nombre||p.name,tipo:p.tipo||p.categoria};}),file.name);
+    } else {
+      const lines=txt.split(/\r?\n/).filter(l=>l.trim()), sep=lines[0].includes(';')?';':',';
+      const head=lines[0].split(sep).map(s=>s.trim().toLowerCase().replace(/^"|"$/g,''));
+      const ix=n=>head.findIndex(h=>n.includes(h));
+      const iLat=ix(['lat','latitud','y']), iLon=ix(['lon','lng','long','longitud','x']), iNom=ix(['nombre','name']), iTip=ix(['tipo','categoria','categoría']);
+      agregar(lines.slice(1).map(l=>{const c=l.split(sep).map(s=>s.trim().replace(/^"|"$/g,''));const num=v=>parseFloat(String(v).replace(',','.'));return {lat:num(c[iLat]),lon:num(c[iLon]),nombre:c[iNom],tipo:c[iTip]};}),file.name);
+    }
+  }catch(e){ decir(`No se pudo leer ${file.name}: el archivo no tiene el formato esperado. Revisalo y volvé a cargarlo.`,true); } };
+  r.onerror=()=>decir(`No se pudo abrir ${file.name}. Probá cargarlo de nuevo.`,true);
+  r.readAsText(file);
+}
+['dragenter','dragover'].forEach(ev=>document.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over');}));
+['dragleave','drop'].forEach(ev=>document.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over');}));
+document.addEventListener('drop',e=>{ [...(e.dataTransfer?.files||[])].forEach(leer); });
+$('pick').onclick=()=>$('file').click();
+$('file').onchange=e=>{ [...e.target.files].forEach(leer); e.target.value=''; };
+})();
+</script>
+</body>
+</html>
