@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>El centro, hora por hora · Estacionamiento en el centro de Santa Fe</title>
 <meta name="description" content="Cuándo coinciden los destinos del centro de Santa Fe, cuánto suelo ocupan los autos quietos y cuánto cuesta estacionar. Datos del Informe 2026 de Data Encuentro.">
-<meta name="theme-color" content="#f3f5fc">
+<meta name="theme-color" content="#f5f1df">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='1.5' y='1.5' width='21' height='21' fill='%23f3f5fc' stroke='%231b2468' stroke-width='1.5'/%3E%3Cpath d='M6 18L18 6M6 12l6-6M12 18l6-6' stroke='%23c2183f' stroke-width='1.5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;600&family=Chivo+Mono:wght@400;500&family=Saira+Condensed:wght@500;600;700&display=swap">
 <style>
 :root{
-  --paper:#f3f5fc; --sheet:#fbfcff; --ink:#1b2468; --ink2:#454e8c; --rule:#aeb6dc; --rule-soft:#d9ddf0;
-  --carmin:#c2183f; --carmin-soft:#f6d9e0; --wash:#ffe78a;
-  --t0:#e9ecf8; --t1:#bcc4e8; --t2:#8590d2; --t3:#4350ae; --t4:#1b2468;
+  --paper:#f5f1df; --sheet:#fffdf6; --ink:#004a52; --ink2:#33666b; --rule:#9cc2c5; --rule-soft:#d6e4e2;
+  --carmin:#b41c20; --naranja:#f18819; --carmin-soft:#f3d6d4; --wash:#bfc006;
+  --t0:#e2eeec; --t1:#b3d5d7; --t2:#5fa9af; --t3:#007781; --t4:#004a52;
   --hatch:repeating-linear-gradient(45deg,var(--ink) 0 1px,transparent 1px 5px);
   --display:"Saira Condensed","Arial Narrow",sans-serif;
   --body:"Chivo",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -28,7 +28,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);f
 ::selection{background:var(--carmin);color:#fff}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
 a:hover{color:var(--carmin)}
-:focus-visible{outline:2px solid var(--carmin);outline-offset:3px}
+:focus-visible{outline:2px solid var(--naranja);outline-offset:3px}
 h1,h2,h3,p,ul,figure{margin:0}
 h1,h2,h3{font-family:var(--display);text-wrap:balance}
 p{max-width:68ch}
@@ -46,7 +46,7 @@ p{max-width:68ch}
 .caratula dd{margin:0;font-family:var(--display);font-weight:600;font-size:1.08rem;line-height:1.2}
 .caratula .estado dd{display:inline-block;background:var(--wash);padding:0 6px;margin-left:-6px}
 .caratula .lam{display:flex;flex-direction:column;justify-content:center;background:var(--ink);color:var(--sheet)}
-.caratula .lam dt{color:#c9cff0}
+.caratula .lam dt{color:#c3dcdc}
 .caratula .lam a{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .caratula .lam a:hover{color:inherit;text-decoration-thickness:2px}
 .arrow{width:16px;height:10px;flex:none}
@@ -108,8 +108,8 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:1px soli
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:26px;margin:0;background:transparent;cursor:pointer}
 input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--ink)}
 input[type=range]::-moz-range-track{height:2px;background:var(--ink)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:24px;margin-top:-11px;background:var(--carmin);border:0;border-radius:0}
-input[type=range]::-moz-range-thumb{width:12px;height:24px;background:var(--carmin);border:0;border-radius:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:24px;margin-top:-11px;background:var(--naranja);border:0;border-radius:0}
+input[type=range]::-moz-range-thumb{width:12px;height:24px;background:var(--naranja);border:0;border-radius:0}
 .ticks{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.72rem;color:var(--ink2);padding-inline:2px}
 
 .lectura{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 28px;align-items:start;border-block:1px solid var(--rule);padding-block:16px}
@@ -127,7 +127,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:24px;background:var(--carm
 .heat .hh{font-family:var(--mono);font-size:.7rem;color:var(--ink2);text-align:center;cursor:pointer;padding-bottom:2px}
 .heat .hh.on{color:var(--carmin);font-weight:500}
 .cell{height:26px;cursor:pointer}
-.cell.on{outline:2px solid var(--carmin);outline-offset:-1px}
+.cell.on{outline:2px solid var(--naranja);outline-offset:-1px}
 .b0,.b1,.b2,.b3,.b4{background-color:var(--t0)}
 .b1{background-image:repeating-linear-gradient(45deg,var(--ink) 0 1px,transparent 1px 8px)}
 .b2{background-image:repeating-linear-gradient(45deg,var(--ink) 0 1px,transparent 1px 4.5px)}
@@ -364,8 +364,8 @@ footer a.sig:hover{background:var(--carmin);color:#fff}
             <div class="canchas" id="canchas" aria-hidden="true"></div>
             <div class="modulo">
               <svg viewBox="0 0 86 128" aria-hidden="true">
-                <rect x="24" y="6" width="50" height="100" fill="none" stroke="#1b2468" stroke-width="1.5"/>
-                <path d="M24 116h50M24 111v10M74 111v10M12 6v100M7 6h10M7 106h10" stroke="#c2183f" stroke-width="1" fill="none"/>
+                <rect x="24" y="6" width="50" height="100" fill="none" stroke="#004a52" stroke-width="1.5"/>
+                <path d="M24 116h50M24 111v10M74 111v10M12 6v100M7 6h10M7 106h10" stroke="#b41c20" stroke-width="1" fill="none"/>
                 <text x="49" y="127" text-anchor="middle">2,50</text>
                 <text x="9" y="56" text-anchor="middle" transform="rotate(-90 9 56)">5,00</text>
               </svg>
@@ -453,7 +453,7 @@ const SYNC = {
 const LEVEL = v=> v<15?0: v<35?1: v<60?2: v<80?3:4;
 const WORD = ['muy baja','baja','media','alta','pico'];
 const DAYN = {habil:'Día hábil',sabado:'Sábado'};
-const HATCH = id=>`<defs><pattern id="${id}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#1b2468" stroke-width="1"/></pattern></defs>`;
+const HATCH = id=>`<defs><pattern id="${id}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#004a52" stroke-width="1"/></pattern></defs>`;
 function story(d,h){
   if(d==='habil'){
     if(h<=9) return 'El centro arranca. Entran las escuelas y abren las oficinas públicas. Todavía hay margen para estacionar.';
@@ -481,12 +481,12 @@ let day='habil', hour=18, timer=null;
   const W=520,H=300,m={l:8,r:8,t:118,b:26}, bw=(W-m.l-m.r)/17, d=SYNC.habil;
   const y=v=>m.t+(1-v/100)*(H-m.t-m.b);
   let s=HATCH('hh');
-  d.forEach((v,i)=>{ s+=`<rect x="${(m.l+i*bw+2).toFixed(1)}" y="${y(v).toFixed(1)}" width="${(bw-4).toFixed(1)}" height="${(y(0)-y(v)).toFixed(1)}" fill="url(#hh)" stroke="#1b2468" stroke-width="1"/>`; });
-  s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(0)}" y2="${y(0)}" stroke="#1b2468" stroke-width="1.5"/>`;
+  d.forEach((v,i)=>{ s+=`<rect x="${(m.l+i*bw+2).toFixed(1)}" y="${y(v).toFixed(1)}" width="${(bw-4).toFixed(1)}" height="${(y(0)-y(v)).toFixed(1)}" fill="url(#hh)" stroke="#004a52" stroke-width="1"/>`; });
+  s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(0)}" y2="${y(0)}" stroke="#004a52" stroke-width="1.5"/>`;
   HOURS.filter(h=>h%2===1).forEach(h=>{ s+=`<text x="${m.l+(h-7+.5)*bw}" y="${H-8}" text-anchor="middle">${h} h</text>`; });
   const x0=m.l+10*bw, x1=m.l+12*bw;
-  s+=`<rect x="${x0}" y="${y(84)}" width="${x1-x0}" height="${y(75)-y(84)}" fill="#c2183f"/>`;
-  s+=`<path d="M${x0} ${y(84)-12}H${x1}M${x0} ${y(84)-18}v12M${x1} ${y(84)-18}v12M${(x0+x1)/2} ${y(84)-12}V84" stroke="#c2183f" stroke-width="1.5" fill="none"/>`;
+  s+=`<rect x="${x0}" y="${y(84)}" width="${x1-x0}" height="${y(75)-y(84)}" fill="#b41c20"/>`;
+  s+=`<path d="M${x0} ${y(84)-12}H${x1}M${x0} ${y(84)-18}v12M${x1} ${y(84)-18}v12M${(x0+x1)/2} ${y(84)-12}V84" stroke="#b41c20" stroke-width="1.5" fill="none"/>`;
   s+=`<text class="big" x="${(x0+x1)/2}" y="50" text-anchor="middle">75–84 %</text>`;
   s+=`<text class="cap" x="${(x0+x1)/2}" y="72" text-anchor="middle">de los destinos en pico · 17 a 18 h</text>`;
   s+=`<text class="ilu" x="${m.l}" y="${y(55)-8}">curva ilustrativa</text>`;
@@ -526,19 +526,19 @@ function drawSync(){
   const svg=$('sync'), W=svg.clientWidth||600, H=220, m={l:38,r:24,t:28,b:24};
   const x=h=>m.l+(h-7)/16*(W-m.l-m.r), y=v=>m.t+(1-v/100)*(H-m.t-m.b);
   const d=SYNC[day]; let s=HATCH('hs');
-  [0,25,50,75,100].forEach(v=>{ s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="${v?'#d9ddf0':'#1b2468'}" stroke-width="1"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${v}%</text>`; });
+  [0,25,50,75,100].forEach(v=>{ s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="${v?'#d6e4e2':'#004a52'}" stroke-width="1"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${v}%</text>`; });
   HOURS.filter(h=>W>520?h%2===1:(h-7)%4===0).forEach(h=>{ s+=`<text x="${x(h)}" y="${H-6}" text-anchor="middle">${h} h</text>`; });
   const pts=d.map((v,i)=>`${x(i+7).toFixed(1)},${y(v).toFixed(1)}`);
   s+=`<path d="M${x(7)},${y(0)} L${pts.join(' L')} L${x(23)},${y(0)} Z" fill="url(#hs)" opacity=".55"/>`;
-  s+=`<path d="M${pts.join(' L')}" fill="none" stroke="#1b2468" stroke-width="1.75" stroke-linejoin="round"/>`;
+  s+=`<path d="M${pts.join(' L')}" fill="none" stroke="#004a52" stroke-width="1.75" stroke-linejoin="round"/>`;
   if(day==='habil'){
-    s+=`<rect x="${x(17)-4}" y="${y(84)}" width="${x(18)-x(17)+8}" height="${y(75)-y(84)}" fill="#c2183f"/>`;
-    s+=`<text x="${x(17)-12}" y="${y(79.5)+4}" text-anchor="end" style="fill:#c2183f;font-weight:500">Informe: 75–84 %</text>`;
+    s+=`<rect x="${x(17)-4}" y="${y(84)}" width="${x(18)-x(17)+8}" height="${y(75)-y(84)}" fill="#b41c20"/>`;
+    s+=`<text x="${x(17)-12}" y="${y(79.5)+4}" text-anchor="end" style="fill:#b41c20;font-weight:500">Informe: 75–84 %</text>`;
   } else {
-    s+=`<text x="${x(18.5)}" y="${y(70)-12}" text-anchor="middle" style="fill:#1b2468;font-weight:500">Pico: 18 a 19 h</text>`;
+    s+=`<text x="${x(18.5)}" y="${y(70)-12}" text-anchor="middle" style="fill:#004a52;font-weight:500">Pico: 18 a 19 h</text>`;
   }
-  s+=`<line x1="${x(hour)}" x2="${x(hour)}" y1="${m.t}" y2="${y(0)}" stroke="#c2183f" stroke-width="1" stroke-dasharray="3 3"/>`;
-  s+=`<rect x="${x(hour)-5}" y="${y(d[hour-7])-5}" width="10" height="10" transform="rotate(45 ${x(hour)} ${y(d[hour-7])})" fill="#c2183f" stroke="#fbfcff" stroke-width="2"/>`;
+  s+=`<line x1="${x(hour)}" x2="${x(hour)}" y1="${m.t}" y2="${y(0)}" stroke="#f18819" stroke-width="1.5" stroke-dasharray="3 3"/>`;
+  s+=`<rect x="${x(hour)-5}" y="${y(d[hour-7])-5}" width="10" height="10" transform="rotate(45 ${x(hour)} ${y(d[hour-7])})" fill="#b41c20" stroke="#fffdf6" stroke-width="2"/>`;
   s+=`<rect id="sync-hit" x="${m.l}" y="0" width="${W-m.l-m.r}" height="${H}" fill="transparent" style="cursor:pointer"/>`;
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.setAttribute('height',H); svg.innerHTML=s;
   const hit=$('sync-hit'), at=e=>{const r=svg.getBoundingClientRect(); return Math.max(7,Math.min(23,Math.round(7+(e.clientX-r.left-m.l)/(W-m.l-m.r)*16)));};
